@@ -1,8 +1,19 @@
 {
   "name": "@finddatatechnology/run-card",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Portable run card + evidence bundle: schema, deterministic verifier, harness drivers.",
   "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./schema": "./src/schema.js",
+    "./verify": "./src/verify.js",
+    "./evidence": "./src/evidence.js",
+    "./memory": "./src/memory.js",
+    "./listing": "./src/listing.js",
+    "./drivers": "./src/drivers.js",
+    "./package.json": "./package.json"
+  },
   "bin": { "run-card": "src/cli.js" },
   "files": ["src/**/*.js", "src/schemas/*.json", "README.md", "LICENSE"],
   "engines": { "node": ">=20" },
