@@ -1,0 +1,16 @@
+{
+  "name": "@finddatatechnology/run-card",
+  "version": "0.1.0",
+  "description": "Portable run card + evidence bundle: schema, deterministic verifier, harness drivers.",
+  "type": "module",
+  "bin": { "run-card": "src/cli.js" },
+  "files": ["src/**/*.js", "src/schemas/*.json", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test tests/" },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FindDataTechnology/run-card.git"
+  },
+  "keywords": ["agent", "harness", "task", "evidence", "portable"]
+}

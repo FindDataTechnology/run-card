@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "run-card/1",
+  "title": "Run Card",
+  "type": "object",
+  "required": ["schema", "id", "input", "acceptance", "deadline"],
+  "properties": {
+    "schema": { "type": "string", "enum": ["run-card/1"] },
+    "id": { "type": "string" },
+    "title": { "type": "string" },
+    "input": {
+      "type": "object",
+      "required": ["prompt"],
+      "properties": {
+        "prompt": { "type": "string" },
+        "files": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "requires": {
+      "type": "object",
+      "properties": {
+        "capabilities": { "type": "array", "items": { "type": "string" } },
+        "packs": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "acceptance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "kind"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "artifact-exists",
+              "command-succeeds",
+              "output-contains",
+              "file-contains",
+              "exit-code",
+              "llm-judged"
+            ]
+          },
+          "target": { "type": "string" },
+          "expect": { "type": ["string", "number", "boolean"] },
+          "rubric": { "type": "string" }
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "cost_usd_max": { "type": "number" },
+        "tokens_max": { "type": "integer" }
+      }
+    },
+    "deadline": {
+      "type": "object",
+      "required": ["seconds_max"],
+      "properties": { "seconds_max": { "type": "number" } }
+    },
+    "allowed_harnesses": { "type": "array", "items": { "type": "string" } },
+    "memory": {
+      "type": "object",
+      "properties": {
+        "recall": { "type": "boolean" },
+        "owner": { "type": "string" }
+      }
+    }
+  }
+}

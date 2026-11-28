@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evidence-bundle/1",
+  "title": "Evidence Bundle",
+  "type": "object",
+  "required": ["schema", "card_id", "harness", "criteria", "verdict"],
+  "properties": {
+    "schema": { "type": "string", "enum": ["evidence-bundle/1"] },
+    "card_id": { "type": "string" },
+    "harness": { "type": "string" },
+    "started_at": { "type": "string" },
+    "finished_at": { "type": "string" },
+    "duration_s": { "type": "number" },
+    "exit_code": { "type": ["integer", "null"] },
+    "success": { "type": "boolean" },
+    "output": { "type": "string" },
+    "facts": { "type": "object" },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "outcome"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string" },
+          "outcome": { "type": "string", "enum": ["pass", "fail", "unknown"] },
+          "observed": {},
+          "why": { "type": "string" }
+        }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "properties": {
+        "usd": { "type": "number" },
+        "tokens": { "type": "integer" },
+        "ledger_ref": { "type": "string" }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": { "type": "string" },
+          "sha256": { "type": "string" },
+          "bytes": { "type": "integer" }
+        }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "required": ["outcome"],
+      "properties": {
+        "outcome": { "type": "string", "enum": ["pass", "fail", "unknown"] },
+        "by": { "type": "string", "enum": ["criteria", "override"] },
+        "reason": { "type": "string" }
+      }
+    }
+  }
+}
