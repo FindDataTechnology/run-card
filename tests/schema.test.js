@@ -1,5 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 import { validateRunCard, validateEvidence, validateDocument } from "../src/schema.js";
 
@@ -27,6 +29,11 @@ test("roundtrip is stable", () => {
   assert.deepEqual(validateRunCard(again), []);
 });
 test("unknown schema tag", () => assert.ok(validateDocument({ schema: "nope/1" }).some((e) => e.includes("unknown"))));
+
+test("shipped example validates", () => {
+  const file = fileURLToPath(new URL("../examples/smoke-card.json", import.meta.url));
+  assert.deepEqual(validateRunCard(JSON.parse(readFileSync(file, "utf8"))), []);
+});
 
 test("valid evidence", () => {
   const bundle = {
