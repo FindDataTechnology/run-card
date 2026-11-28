@@ -2,15 +2,15 @@
   "schema": "run-card/1",
   "id": "rc_smoke",
   "title": "smoke: prove the card runs anywhere",
-  "input": { "prompt": "Write out/report.md with three actionable suggestions." },
+  "input": { "prompt": "Write out/report.md beginning with the heading '# Report', listing three actionable suggestions." },
   "requires": { "capabilities": [] },
   "acceptance": [
     { "id": "a1", "kind": "command-succeeds" },
     { "id": "a2", "kind": "artifact-exists", "target": "out/report.md" },
-    { "id": "a3", "kind": "file-contains", "target": "out/report.md", "expect": "actionable" }
+    { "id": "a3", "kind": "file-contains", "target": "out/report.md", "expect": "# Report" }
   ],
   "budget": { "cost_usd_max": 0.5, "tokens_max": 200000 },
   "deadline": { "seconds_max": 900 },
-  "allowed_harnesses": ["claude-code", "gemini-cli"],
+  "allowed_harnesses": ["claude-code", "qwen"],
   "memory": { "recall": false }
 }

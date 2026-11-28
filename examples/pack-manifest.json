@@ -1,0 +1,6 @@
+{
+  "id": "lex-core",
+  "kind": "pack",
+  "version": "0.1.0",
+  "satisfies": ["skill:legal-review"]
+}

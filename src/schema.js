@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 const FILES = {
   "run-card/1": "run-card-1.schema.json",
   "evidence-bundle/1": "evidence-bundle-1.schema.json",
+  "capability-listing/1": "capability-listing-1.schema.json",
 };
 
 export function loadSchema(kind) {
@@ -86,9 +87,22 @@ export function validateEvidence(bundle) {
   return validate(bundle, loadSchema("evidence-bundle/1"), "$");
 }
 
+export function validateListing(listing) {
+  const errors = validate(listing, loadSchema("capability-listing/1"), "$");
+  if (listing && typeof listing === "object") {
+    if (!listing.asset?.id) errors.push("$.asset.id: must not be empty");
+    if (!listing.asset?.version) errors.push("$.asset.version: must not be empty");
+    (listing.satisfies ?? []).forEach((capability, i) => {
+      if (typeof capability !== "string" || !capability.trim()) errors.push(`$.satisfies[${i}]: must be a non-empty string`);
+    });
+  }
+  return errors;
+}
+
 export function validateDocument(doc) {
   if (!doc || typeof doc !== "object") return ["$: expected an object"];
   if (doc.schema === "run-card/1") return validateRunCard(doc);
   if (doc.schema === "evidence-bundle/1") return validateEvidence(doc);
+  if (doc.schema === "capability-listing/1") return validateListing(doc);
   return [`$.schema: unknown or missing schema tag, got ${JSON.stringify(doc.schema)}`];
 }

@@ -5,7 +5,7 @@ import { HARNESSES, buildInvocation, runHarness, selftest } from "../src/drivers
 
 const card = { schema: "run-card/1", id: "rc", input: { prompt: "say hi" }, acceptance: [{ id: "a", kind: "machine", assert: "exit_code == 0" }], deadline: { seconds_max: 10 } };
 
-test("v1 harnesses", () => assert.deepEqual(Object.keys(HARNESSES).sort(), ["claude-code", "codex", "gemini-cli"]));
+test("v1 harnesses", () => assert.deepEqual(Object.keys(HARNESSES).sort(), ["claude-code", "codex", "gemini-cli", "qwen"]));
 
 test("build invocation", () => {
   const claude = buildInvocation(card, "claude-code");

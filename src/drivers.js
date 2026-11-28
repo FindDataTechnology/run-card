@@ -26,6 +26,13 @@ export const HARNESSES = {
     args: (prompt) => ["-p", prompt, "--approval-mode", "auto_edit"],
     stdin: "ignore",
   },
+  qwen: {
+    bin: "qwen",
+    // -y auto-approves writes. Verified headless on this machine; a failing MCP
+    // server is logged and skipped rather than aborting the run.
+    args: (prompt) => ["-p", prompt, "-y"],
+    stdin: "ignore",
+  },
 };
 
 export function buildInvocation(card, harness) {

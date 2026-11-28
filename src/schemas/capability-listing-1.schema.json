@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "capability-listing/1",
+  "title": "Capability Listing",
+  "type": "object",
+  "required": ["schema", "asset", "satisfies", "fitness", "license_tier", "storage", "price", "settlement_subject"],
+  "properties": {
+    "schema": { "type": "string", "enum": ["capability-listing/1"] },
+    "asset": {
+      "type": "object",
+      "required": ["kind", "id", "version"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["pack", "mcp-face", "bench", "ontology", "model"] },
+        "id": { "type": "string" },
+        "version": { "type": "string" }
+      }
+    },
+    "satisfies": { "type": "array", "items": { "type": "string" } },
+    "fitness": {
+      "type": "object",
+      "required": ["status", "evidence"],
+      "properties": {
+        "status": { "type": "string", "enum": ["present", "unverified", "unsupported"] },
+        "evidence": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "license_tier": { "type": "string", "enum": ["official", "fork", "shared"] },
+    "storage": { "type": "string", "enum": ["platform", "customer"] },
+    "price": { "type": ["number", "null"] },
+    "settlement_subject": { "type": ["string", "null"] }
+  }
+}

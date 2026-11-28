@@ -31,9 +31,24 @@ run-card validate card.json
 run-card verify card.json --root ./workspace --exit-code 0 --json
 run-card run card.json --on claude-code --root ./workspace --out evidence.json
 run-card run card.json --on codex --root ./workspace --out evidence.json
+run-card listing manifest.json          # draft capability-listing/1 (unverified, not rentable)
+run-card selftest                       # which harness binaries are present
 ```
 
-v1 支持 `claude-code` 与 `codex` 两家。新增一家只需在 `src/drivers.js` 的表里加一行。
+v1 支持 `claude-code`、`gemini-cli`、`codex`。新增一家只需在 `src/drivers.js` 的表里加一行。
+
+## 永忆召回（memory.recall）
+
+卡片写 `"memory": {"recall": true, "project": "...", "query": "..."}` 时，`run` 会先向永忆
+`GET /digest` 取摘要并作为前缀注入这一轮的 prompt；不写会话历史、失败不阻塞任务。
+需要 `YONGYI_URL`（默认 `http://127.0.0.1:49375`）与 `YONGYI_TOKEN`；缺任一项时任务照跑，
+证据包里记 `memory: {injected: false, reason: ...}`。`--no-memory` 可强制关闭。
+
+## 挂牌（capability-listing/1）
+
+`run-card listing` 把一份 manifest 转成挂牌草案：默认 `unverified`、`price: null`、
+`settlement_subject: null`，即**不可出租**。`isRentable` 只在「已核证 + 有价格 + 有结算主体」
+三项同时成立时为真；`matchesRequires` 要求任务 `requires.capabilities` 是挂牌 `satisfies` 的子集。
 
 ## 边界
 
